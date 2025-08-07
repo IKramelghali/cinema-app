@@ -1,0 +1,134 @@
+
+ const movies = [
+  {
+    title: "Parasite",
+    director: "Bong Joon-ho",
+    time: 132,
+    production: 2019,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BYWZjMjk3ZTItODQ2ZC00NTY5LWE0ZDYtZTI3MjcwN2Q5NTVkXkEyXkFqcGdeQXVyODk4OTc3MTY@._V1_SX300.jpg",
+    festivals: [
+      "The South Western International Film Festival",
+      "Emerging Screenwriters Drama Screen",
+    ],
+    actors: [
+      { firstname: "Kang-ho", lastname: "Song", nationality: "sud-Korean" },
+      { firstname: "Sun-kyun", lastname: "Lee", nationality: "sud-coréen" },
+    ],
+  },
+  {
+    title: "The Irishman",
+    director: "Martin Scorsese",
+    time: 209,
+    production: 2019,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMGUyM2ZiZmUtMWY0OC00NTQ4LThkOGUtNjY2NjkzMDJiMWMwXkEyXkFqcGdeQXVyMzY0MTE3NzU@._V1_SX300.jpg",
+    festivals: ["The Jazzies", "International Film Festival The Hague"],
+    actors: [
+      { firstname: "De Niro", lastname: "Robert", nationality: "italien" },
+      { firstname: "Al", lastname: "Pacino", nationality: "italien" },
+    ],
+  },
+  {
+    title: "Knives Out",
+    director: "Rian Johnson",
+    time: 130,
+    production: 2019,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMGUwZjliMTAtNzAxZi00MWNiLWE2NzgtZGUxMGQxZjhhNDRiXkEyXkFqcGdeQXVyNjU1NzU3MzE@._V1_SX300.jpg",
+    festivals: ["Short Out", "Art Speaks Out"],
+    actors: [
+      { firstname: "Craig", lastname: "Daniel", nationality: "Britannique Américaine" },
+      { firstname: "Evans", lastname: "Chris", nationality: "américain" },
+    ],
+  },
+  {
+    title: "Once Upon a Time... in Hollywood",
+    director: "Quentin Tarantino",
+    time: 161,
+    production: 2019,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BOTg4ZTNkZmUtMzNlZi00YmFjLTk1MmUtNWQwNTM0YjcyNTNkXkEyXkFqcGdeQXVyNjg2NjQwMDQ@._V1_SX300.jpg",
+    festivals: [
+      "Topaz Film Festival by Women in Film Dallas",
+      "Universe In A Glass",
+    ],
+    actors: [
+      { firstname: "DiCaprio", lastname: "Leonardo", nationality: "Américaine" },
+      { firstname: "Brad", lastname: "Pitt", nationality: "Américain" },
+    ],
+  },
+  {
+    title: "Pain & Gain",
+    director: "Michael Bay",
+    time: 129,
+    production: 2013,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMTU0NDE5NTU0OV5BMl5BanBnXkFtZTcwMzI1OTMzOQ@@._V1_SX300.jp",
+    festivals: ["GENESIS", "concept 2 reel film festival"],
+    actors: [
+      { firstname: "Mark", lastname: "Wahlberg", nationality: "Boston, Massachusetts" },
+      { firstname: "Dwayne", lastname: "Johnson", nationality: "Californie" },
+      { firstname: "Tony", lastname: "Shalhoub", nationality: "Wisconsin" },
+    ],
+  },
+  {
+    title: "Marriage Story",
+    director: "Noah Baumbach",
+    time: 137,
+    production: 2019,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BZGVmY2RjNDgtMTc3Yy00YmY0LTgwODItYzBjNWJhNTRlYjdkXkEyXkFqcGdeQXVyMjM4NTM5NDY@._V1_SX300.jpg",
+    festivals: ["the story of space", "catalyst story institute"],
+    actors: [
+      { firstname: "Adam", lastname: "Driver", nationality: "San Diegog" },
+      { firstname: "Julia", lastname: "Greer", nationality: "Russia" },
+      { firstname: "Azhy", lastname: "Robertson", nationality: "Brooklyn" },
+    ],
+  },
+  {
+    title: "Little Women",
+    director: "Greta Gerwig",
+    time: 115,
+    production: 1994,
+    poster: "https://m.media-amazon.com/images/I/91MCxPWGWqL.jpg",
+    festivals: ["little islands festival", "women X film festival"],
+    actors: [
+      { firstname: "Winona", lastname: "Ryder", nationality: "Minnesota" },
+      { firstname: "Gabriel", lastname: "Byrne", nationality: "Dublin" },
+      { firstname: "Trini", lastname: "Alvarado", nationality: "New York" },
+    ],
+  },
+  {
+    title: "Dolemite Is My firstname",
+    director: "Craig Brewer",
+    time: 118,
+    production: 2019,
+    poster:
+      "https://m.media-amazon.com/images/M/MV5BMzFiYWQxYzgtOThmYi00ZmIwLWFlZWMtMzk2NTI2YTYzMjkyXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_SX300.jpg",
+    festivals: ["Sunshine Short Film Festival", "Festival of Cinema NYC"],
+    actors: [
+      { firstname: "Eddie", lastname: "Murphy", nationality: "New York" },
+      { firstname: "Mike", lastname: "Epps", nationality: "Indianapolis" },
+      { firstname: "Craig", lastname: "Robinson", nationality: "Chicago" },
+    ],
+  },
+  {
+    title: "The green mile",
+    director: "Frank Darabont",
+    time: 189,
+    production: 1999,
+    poster: "https://fr.web.img4.acsta.net/medias/nmedia/18/66/15/78/19254683.jpg",
+    festivals: [
+      "Awards of the Japanese Academy",
+      "Chicago Film Critics Association Awards",
+      "Directors Guild of America",
+    ],
+    actors: [
+      { firstname: "Michael", lastname: "Clarke Duncan", nationality: "Chicago" },
+      { firstname: "tom", lastname: "Hanks", nationality: "Californie" },
+      { firstname: "David", lastname: "Morse", nationality: "Chicago" },
+    ],
+  },
+];
+export default movies;
