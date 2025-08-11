@@ -3,29 +3,53 @@ import movies from "./data/movies";
 import React, { useState } from "react";
 import MovieList from "./components/MovieList";
 import Pagination from "./components/Pagination";
-
-
-
+import AddMovie from "./components/AddMovie";
 
 function CinemaApp() {
-    console.log(movies);
-      const [currentPage, setCurrentPage] = useState(1);
-      const moviesPerPage = 3;
+  const [currentPage, setCurrentPage] = useState(1);
+  const [moviesdata, setMoviesdata] = useState(movies);
+  const [filterTitle, setFilterTitle] = useState("");
+  
+    // Filter movies by title
+  const filteredMovies = moviesdata.filter(movie =>
+    movie.title.toLowerCase().includes(filterTitle.toLowerCase())
+  );
 
-  // Calculate indexes
+  const moviesPerPage = 3;
+
+  // Calculate indexes for pagination
   const lastIndex = currentPage * moviesPerPage;
   const firstIndex = lastIndex - moviesPerPage;
-  const currentMovies = movies.slice(firstIndex, lastIndex);
+  const currentMovies = filteredMovies.slice(firstIndex, lastIndex);
+  const totalPages = Math.ceil(filteredMovies.length / moviesPerPage);
 
-  const totalPages = Math.ceil(movies.length / moviesPerPage);
+  // Function to handle adding new movies
+  function handleAddMovie(newMovie) {
+    setMoviesdata((prevMovies) => [...prevMovies, newMovie]);
+    console.log(moviesdata);
+    setCurrentPage(1);
     
+  }
+
   return (
-    <div className="min-h-screen bg-red-700 bg-cover bg-center p-10 text-white" style={{ backgroundImage: `url(${ImagBack})` }}>
+    <div
+      className="min-h-screen bg-red-700 bg-cover bg-center p-10 text-white"
+      style={{ backgroundImage: `url(${ImagBack})` }}
+    >
       <div className="flex justify-between items-center mb-4">
-        <button className="bg-white text-red-700 font-bold py-2 px-4 rounded shadow">Add Movie</button>
-        <input  type="text" placeholder=" search..." className="p-2 rounded shadow text-black bg-white"/>
+        <AddMovie onAdd={handleAddMovie} />
+
+                <input
+          type="text"
+          placeholder="Search by title..."
+          value={filterTitle}
+          onChange={e => setFilterTitle(e.target.value)}
+          className="p-2 rounded shadow text-black bg-white"
+        />
       </div>
-     <MovieList movies={currentMovies}/>
+
+      <MovieList movies={currentMovies} />
+
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
